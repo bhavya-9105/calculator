@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Calculator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Calculator -->
+        <div class="calculator">
+            <div class="display">
+                <div class="display-prev" id="prevDisplay"></div>
+                <div class="display-current" id="currentDisplay">0</div>
+            </div>
+            
+            <div class="buttons-grid">
+                <button class="clear" onclick="clearDisplay()">AC</button>
+                <button class="operator" onclick="toggleSign()">+/-</button>
+                <button class="operator" onclick="appendOperator('%')">%</button>
+                
+                <button onclick="appendNumber('7')">7</button>
+                <button onclick="appendNumber('8')">8</button>
+                <button onclick="appendNumber('9')">9</button>
+                <button class="operator" onclick="appendOperator('÷')">÷</button>
+                
+                <button onclick="appendNumber('4')">4</button>
+                <button onclick="appendNumber('5')">5</button>
+                <button onclick="appendNumber('6')">6</button>
+                <button class="operator" onclick="appendOperator('×')">×</button>
+                
+                <button onclick="appendNumber('1')">1</button>
+                <button onclick="appendNumber('2')">2</button>
+                <button onclick="appendNumber('3')">3</button>
+                <button class="operator" onclick="appendOperator('-')">−</button>
+                
+                <button onclick="appendNumber('0')" style="grid-column: span 2;">0</button>
+                <button onclick="appendNumber('.')">.</button>
+                <button class="operator" onclick="appendOperator('+')">+</button>
+                
+                <button class="equals" onclick="calculate()">=</button>
+            </div>
+        </div>
+
+        <!-- History & Converter -->
+        <div class="panel">
+            <div class="tabs">
+                <button class="tab-btn active" onclick="showTab('history')">History</button>
+                <button class="tab-btn" onclick="showTab('converter')">Convert</button>
+            </div>
+
+            <!-- History Tab -->
+            <div id="history-tab">
+                <div class="history-list" id="historyList">
+                    <div class="empty-state">No calculations yet</div>
+                </div>
+                <button class="clear-history" onclick="clearHistory()" id="clearHistoryBtn" style="display: none;">Clear History</button>
+            </div>
+
+            <!-- Converter Tab -->
+            <div id="converter-tab" style="display: none;">
+                <div class="converter-group">
+                    <label>Length</label>
+                    <div class="converter-inputs">
+                        <input type="number" id="meters" placeholder="Meters" oninput="convertLength('meters', this.value)">
+                        <span style="color: #999;">m</span>
+                        <span style="color: #999; margin: 0 8px;">=</span>
+                        <input type="number" id="feet" placeholder="Feet" oninput="convertLength('feet', this.value)">
+                        <span style="color: #999;">ft</span>
+                    </div>
+                </div>
+
+                <div class="converter-group">
+                    <label>Weight</label>
+                    <div class="converter-inputs">
+                        <input type="number" id="kg" placeholder="Kilograms" oninput="convertWeight('kg', this.value)">
+                        <span style="color: #999;">kg</span>
+                        <span style="color: #999; margin: 0 8px;">=</span>
+                        <input type="number" id="lbs" placeholder="Pounds" oninput="convertWeight('lbs', this.value)">
+                        <span style="color: #999;">lbs</span>
+                    </div>
+                </div>
+
+                <div class="converter-group">
+                    <label>Temperature</label>
+                    <div class="converter-inputs">
+                        <input type="number" id="celsius" placeholder="Celsius" oninput="convertTemp('celsius', this.value)">
+                        <span style="color: #999;">°C</span>
+                        <span style="color: #999; margin: 0 8px;">=</span>
+                        <input type="number" id="fahrenheit" placeholder="Fahrenheit" oninput="convertTemp('fahrenheit', this.value)">
+                        <span style="color: #999;">°F</span>
+                    </div>
+                </div>
+
+                <div class="converter-group">
+                    <label>Volume</label>
+                    <div class="converter-inputs">
+                        <input type="number" id="liters" placeholder="Liters" oninput="convertVolume('liters', this.value)">
+                        <span style="color: #999;">L</span>
+                        <span style="color: #999; margin: 0 8px;">=</span>
+                        <input type="number" id="gallons" placeholder="Gallons" oninput="convertVolume('gallons', this.value)">
+                        <span style="color: #999;">gal</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
